@@ -1,72 +1,106 @@
-<!DOCTYPE html>
-<html>
-
+<!doctype html>
+<html lang="es">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
-    <title>a1</title>
-    <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Alatsi">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Amita">
-    <link rel="stylesheet" href="assets/fonts/font-awesome.min.css">
-    <link rel="stylesheet" href="assets/fonts/ionicons.min.css">
-    <link rel="stylesheet" href="assets/css/styles.css">
-    <link rel="stylesheet" href="assets/css/Login-Form-Clean.css">
-    <link rel="stylesheet" href="assets/css/Navigation-Menu.css">
-    <link rel="stylesheet" href="assets/css/Register-form.css">
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <meta name="description" content="Nébula, un gestor de misiones espaciales. Organiza los equipos, sus funciones, las bases y el avance de cada expedición.">
+  <title>Nébula · Centro de misiones</title>
+  <link rel="icon" href="arte/nebula.svg">
+  <link rel="stylesheet" href="nebula.css">
+  <script src="datos.js" defer></script>
+  <script src="nebula.js" defer></script>
 </head>
-
 <body>
-    <header class="p-sm-5 p-4">
-        <div class="row justify-content-center">
-            <div class="col-12 col-sm-auto text-center text-sm-right"><img src="assets/img/logo.svg" data-article-id="1234"></div>
-            <div class="col-auto text-center text-sm-left align-self-center mt-3 mt-sm-0">
-                <h1>Los Usuarios de:</h1>
-                <p class="lead">Sandman</p>
-            </div>
-        </div>
-    </header>
-    <div class="container bg-white border rounded border-white shadow-sm main">
-        <nav class="navbar navbar-light navbar-expand-md">
-            <div class="container-fluid">
-                <div><a class="navbar-brand d-none" href="#"> </a><button data-toggle="collapse" class="navbar-toggler" data-target="#navcol-1"><span class="sr-only">Toggle navigation</span><span class="navbar-toggler-icon"></span></button></div>
-                <div class="collapse navbar-collapse" id="navcol-1">
-                    <ul class="navbar-nav main-nav">
-                        <li class="nav-item"><a class="nav-link" id="home" href="#">Home </a></li>
-                        <li class="nav-item"><a class="nav-link" href="#">About </a></li>
-                        <li class="nav-item"><a class="nav-link" href="#">Contact </a></li>
-                        <li class="nav-item"><a class="nav-link" href="#">Sitemap </a></li>
-                        <li class="nav-item"><a class="nav-link" href="#">Declaimer </a></li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-        <section class="content">
-            <ol></ol>
-        </section>
-        <section class="content">
-            <figure class="figure">
-                <figcaption class="figure-caption">Clase de Spring Security /&nbsp;</figcaption>
-            </figure>
-            <blockquote class="blockquote">
-                <p><strong>Este es el proyecto de la calase de Spring Security sobre los personajes de Sandman</strong></p>
-            </blockquote>
-            <div class="dropdown"><button class="btn btn-primary btn-block dropdown-toggle shadow" aria-expanded="false" data-toggle="dropdown" type="button">Tareas&nbsp;</button>
-                <div class="dropdown-menu"><a class="dropdown-item" href="#">First Item</a><a class="dropdown-item" href="#">Second Item</a><a class="dropdown-item" href="#">Third Item</a></div>
-            </div>
-            <figure class="figure">
-                <figcaption class="figure-caption">Despliega erl select para saber si quieres registrarte- Logearte o ver lo que hay</figcaption>
-                <figcaption class="figure-caption" style="font-size: 34px;font-family: Amita, cursive;">Que empiece Spring</figcaption>
-            </figure>
-            <figure class="figure"></figure>
-        </section>
-        <section class="content">
-            <figure class="figure"></figure>
-        </section>
-        <section class="content"></section>
+  <header>
+    <a class="marca" href="#misiones"><img src="arte/nebula.svg" alt="" width="43" height="43">Nébula</a>
+    <nav aria-label="Secciones">
+      <a href="#misiones" aria-current="page">Misiones</a>
+      <a href="#tripulacion">Tripulación</a>
+      <a href="#bases">Bases y funciones</a>
+    </nav>
+    <div class="acceso">
+      <button id="restaurar" hidden>Reiniciar</button>
+      <a id="volver" href="../../proyectos.html" hidden>← Portfolio</a>
+      <button id="sesion" class="oscuro" hidden>Entrar</button>
     </div>
-    <script src="assets/js/jquery.min.js"></script>
-    <script src="assets/bootstrap/js/bootstrap.min.js"></script>
+  </header>
+  <main>
+    <section id="misiones" hidden aria-label="Misiones espaciales">
+      <div class="visor">
+        <div class="cielo" aria-hidden="true">
+          <img id="espacio" src="arte/marte.jpg" alt="">
+          <svg class="orbita" viewBox="0 0 1800 900" fill="none">
+            <g transform="rotate(-27 1260 445)">
+              <ellipse cx="1260" cy="445" rx="559" ry="305" stroke="#fff" stroke-dasharray="4 10" opacity=".53"/>
+              <path d="M701 445a559 305 0 0 0 1118 0" stroke="#fff" opacity=".48"/>
+              <g transform="translate(1812 493)">
+                <circle r="25" fill="#ffb860" opacity=".27"/>
+                <circle r="10" fill="#fff3cd"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="lectura" aria-live="polite">
+          <p class="rotulo" id="codigo"></p>
+          <h1 id="nombreMision"></h1>
+          <p id="objetivo"></p>
+          <div class="acciones">
+            <button class="ambar" id="ficha">Ver misión ↗</button>
+            <button id="editar" class="cristal" hidden>Editar</button>
+          </div>
+        </div>
+        <div class="pasos">
+          <button class="cristal" id="anterior" aria-label="Misión anterior">←</button>
+          <span id="paso"></span>
+          <button class="cristal" id="siguiente" aria-label="Misión siguiente">→</button>
+        </div>
+      </div>
+      <div class="medidas">
+        <div><small>Destino</small><strong id="destino"></strong></div>
+        <div><small>Despegue</small><strong id="inicio"></strong></div>
+        <div><small>Regreso</small><strong id="fin"></strong></div>
+        <div><small>Progreso</small><div class="avance"><strong id="valor"></strong><progress id="barra" max="100" aria-label="Progreso de la misión"></progress></div></div>
+      </div>
+      <div class="titulo">
+        <h2>Tripulación <span id="cantidad"></span></h2>
+        <a href="#tripulacion">Ver equipo completo →</a>
+      </div>
+      <div id="asignados" class="fichas"></div>
+      <div class="titulo">
+        <h2>Todas las misiones</h2>
+        <button id="nueva" class="oscuro" hidden>＋ Nueva misión</button>
+      </div>
+      <div id="indice" class="fichas"></div>
+    </section>
+    <section id="tripulacion" hidden aria-labelledby="titEquipo">
+      <div class="titulo">
+        <h1 id="titEquipo">Tripulación</h1>
+        <button class="oscuro" id="alta" hidden>＋ Tripulante</button>
+      </div>
+      <div class="filtros">
+        <input type="search" id="buscar" aria-label="Buscar por nombre o función" placeholder="Nombre o función" maxlength="100">
+        <select id="base" aria-label="Filtrar por base"></select>
+        <select id="porMision" aria-label="Filtrar por misión"></select>
+      </div>
+      <div id="equipo" class="fichas"></div>
+      <div class="acciones" id="paginas" aria-label="Páginas del equipo"></div>
+    </section>
+    <section id="bases" hidden aria-labelledby="titBases">
+      <h1 id="titBases">Bases y funciones</h1>
+      <p>Las funciones describen el trabajo de cada tripulante. Los permisos de la aplicación se gestionan por separado.</p>
+      <div id="catalogos"></div>
+    </section>
+    <div id="estado" role="status">Conectando con el centro de misiones…</div>
+    <noscript>Activa JavaScript para consultar las misiones.</noscript>
+  </main>
+  <footer><span>Nébula · Jorge Pallol Trigueros</span><span id="modo"></span></footer>
+  <dialog aria-labelledby="titDialogo">
+    <div class="titulo"><h2 id="titDialogo"></h2><button id="cerrar" aria-label="Cerrar">×</button></div>
+    <div id="contenido"></div>
+    <p id="error" role="alert"></p>
+  </dialog>
+  <div id="aviso" role="status"></div>
 </body>
-
 </html>
